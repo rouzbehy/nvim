@@ -1,10 +1,16 @@
 return {
 	"saghen/blink.cmp",
 	-- optional: provides snippets for the snippet source
-	dependencies = { "rafamadriz/friendly-snippets" },
+	dependencies = { "rafamadriz/friendly-snippets", "saghen/blink.lib" },
 
 	-- use a release tag to download pre-built binaries
-	version = "1.*",
+	-- version = '1.*',
+	-- AND/OR build from source
+	build = function()
+		require("blink.cmp").build():pwait()
+	end,
+	-- If you use nix, you can build from source with:
+	-- build = 'nix run .#build-plugin',
 
 	---@module 'blink.cmp'
 	---@type blink.cmp.Config
@@ -30,7 +36,7 @@ return {
 		},
 
 		-- (Default) Only show the documentation popup when manually triggered
-		completion = { documentation = { auto_show = true } },
+		completion = { documentation = { auto_show = false } },
 
 		-- Default list of enabled providers defined so that you can extend it
 		-- elsewhere in your config, without redefining it, due to `opts_extend`
